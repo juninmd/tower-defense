@@ -209,8 +209,6 @@ function App() {
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           onPointerMove={handlePointerMove}
-          onPointerCancel={handlePointerUp}
-          onPointerLeave={handlePointerUp}
         />
 
         <HUD

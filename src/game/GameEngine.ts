@@ -9,7 +9,7 @@ import { QuadTree } from './QuadTree';
 import { Vector2 } from './Vector';
 import { TOWERS, type TowerType, DamageType, DefenseType, ENEMIES } from './Constants';
 import { soundManager } from './SoundManager';
-import { drawModOptions, type Mod, MODS } from './Mods';
+import { applyCooldownMod, drawModOptions, type Mod, MODS } from './Mods';
 import { WaveManager } from './systems/WaveManager';
 import { InputManager } from './systems/InputManager';
 import { ProjectileSystem } from './systems/ProjectileSystem';
@@ -250,6 +250,9 @@ export class GameEngine {
         if (mod.id === 'DAMAGE_BOOST') {
             this.towers.forEach(t => t.damage = Math.ceil(t.damage * 1.15));
         }
+        if (mod.id === 'ATTACK_SPEED') {
+            this.towers.forEach(t => t.maxCooldown = applyCooldownMod(t.maxCooldown, 1));
+        }
 
         this.notifyState();
 
@@ -299,6 +302,10 @@ export class GameEngine {
             if (this.hasMod('DAMAGE_BOOST')) {
                 const count = this.state.activeMods.filter(m => m.id === 'DAMAGE_BOOST').length;
                 newTower.damage = Math.ceil(newTower.damage * Math.pow(1.15, count));
+            }
+            if (this.hasMod('ATTACK_SPEED')) {
+                const count = this.state.activeMods.filter(m => m.id === 'ATTACK_SPEED').length;
+                newTower.maxCooldown = applyCooldownMod(newTower.maxCooldown, count);
             }
 
             this.towers.push(newTower);

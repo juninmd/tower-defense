@@ -14,6 +14,7 @@ pnpm install
 pnpm dev                 # Vite dev server on :5173
 pnpm build               # tsc -b && vite build
 pnpm lint                # eslint .
+pnpm test                # vitest run
 pnpm preview             # serve the production build
 python verification/verify.py        # Playwright checks; needs `pnpm dev` running on :5173
 python verification/verify_hud.py    # HUD checks; same requirement
@@ -42,6 +43,6 @@ python verification/verify_hud.py    # HUD checks; same requirement
 
 ## Gotchas
 
-- `src/components/TopBar.spec.ts` and `src/game/*.test.ts` / `*.spec.ts` exist, but no test runner is in `package.json`. No script runs them. Do not claim they pass.
+- `pnpm test` runs the Vitest suite (`src/**/*.test.ts` and `*.spec.ts`). `.github/workflows/validate.yml` is currently disabled (`if: false`).
 - `pages.yml` deploys to GitHub Pages on every push to `master`. A merge publishes the site.
 - Playwright scripts need the dev server running first (`pnpm dev`).

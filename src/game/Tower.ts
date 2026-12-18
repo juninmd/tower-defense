@@ -199,11 +199,8 @@ export class Tower implements ITower {
         return null;
     }
 
-    // Farm Logic
+    // Farm Logic (cooldown already ticked once at the top of update)
     if (this.type === 'FARM' || this.type === 'BEACON') {
-        if (this.cooldownTimer > 0) {
-            this.cooldownTimer -= this.attackSpeedBuff;
-        }
         // GameEngine checks if cooldownTimer <= 0 to generate money
         return null;
     }

@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { TopBar } from './TopBar';
 
 describe('TopBar', () => {

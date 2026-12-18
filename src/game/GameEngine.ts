@@ -143,16 +143,9 @@ export class GameEngine {
         // Set canvas size
         this.updateCanvasSize();
 
-        // Listen for resize
-        window.addEventListener('resize', this.handleResize);
-
         // Start loop
         requestAnimationFrame((t) => this.loop(t));
     }
-
-    private handleResize = () => {
-        this.updateCanvasSize();
-    };
 
     public resize(width: number, height: number) {
         this.width = width;
@@ -163,7 +156,6 @@ export class GameEngine {
     destroy() {
         this.isRunning = false;
         clearTimeout(this.trailingNotify);
-        window.removeEventListener('resize', this.handleResize);
     }
 
     private updateCanvasSize() {

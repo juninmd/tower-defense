@@ -111,11 +111,13 @@ export class RenderSystem {
 
         particles.forEach(p => p.draw(ctx));
 
-        // Draw Placement Ghost
-        const canPlace = this.engine.canPlaceTower(this.engine.mousePosition);
-        this.engine.inputManager.drawPreview(ctx, canPlace);
+        // Draw Placement Ghost (skip collision checks when not placing)
         const mode = this.engine.inputManager.placementMode;
-        if (mode) drawPreviewLinks(ctx, towers, this.engine.mousePosition, mode, canPlace);
+        if (mode) {
+            const canPlace = this.engine.canPlaceTower(this.engine.mousePosition);
+            this.engine.inputManager.drawPreview(ctx, canPlace);
+            drawPreviewLinks(ctx, towers, this.engine.mousePosition, mode, canPlace);
+        }
 
         ctx.restore();
     }

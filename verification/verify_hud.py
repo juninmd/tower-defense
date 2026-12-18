@@ -1,45 +1,46 @@
 from playwright.sync_api import sync_playwright, expect
 
-def run(playwright):
-    browser = playwright.chromium.launch(headless=True)
-    page = browser.new_page()
-    page.goto("http://localhost:3000")
 
-    # Wait for the start button and click it
-    page.get_by_text("INITIALIZE SYSTEM").click()
-    page.wait_for_timeout(1000)
+def run():
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1280, "height": 800})
+        page.goto("http://localhost:5173")
 
-    # 1. Select SNIPER
-    # Use exact match or role to click the button
-    page.locator("button", has_text="SNIPER").click()
-    page.wait_for_timeout(500)
+        # Wait for the start button and click it
+        page.get_by_text("INICIAR DEFESA").click()
+        page.wait_for_timeout(1000)
 
-    # 2. Click on map to place (safe spot)
-    canvas = page.locator("canvas")
-    box = canvas.bounding_box()
+        # 1. Select HAWK (sniper tower)
+        page.locator("button", has_text="HAWK").click()
+        page.wait_for_timeout(500)
 
-    click_x = box['x'] + (500 / 1200) * box['width']
-    click_y = box['y'] + (350 / 800) * box['height']
+        # 2. Click on the map to place (safe spot away from the Serpent path)
+        canvas = page.locator("canvas.cursor-crosshair")
+        box = canvas.bounding_box()
 
-    page.mouse.click(click_x, click_y)
-    page.wait_for_timeout(500)
+        click_x = box["x"] + (900 / 1200) * box["width"]
+        click_y = box["y"] + (400 / 800) * box["height"]
 
-    # 4. Click the placed tower again to select it
-    page.mouse.click(click_x, click_y)
-    page.wait_for_timeout(500)
+        page.mouse.click(click_x, click_y)
+        page.wait_for_timeout(500)
 
-    # 5. Verify Info
-    # Check for "Camo Detect" which is unique to the info panel
-    expect(page.get_by_text("Camo Detect")).to_be_visible()
-    expect(page.get_by_text("ACTIVE")).to_be_visible()
+        # 3. Click the placed tower again to select it
+        page.mouse.click(click_x, click_y)
+        page.wait_for_timeout(500)
 
-    # Check Speed button
-    expect(page.get_by_text("1x")).to_be_visible()
+        # 4. Verify the tower panel is visible
+        expect(page.get_by_text("SELL").first).to_be_visible()
+        expect(page.get_by_text("Target")).to_be_visible()
 
-    # Take screenshot
-    page.screenshot(path="verification/hud_verification.png")
+        # Check speed control in the top bar
+        expect(page.get_by_title("Speed 1x (Space)")).to_be_visible()
 
-    browser.close()
+        # Take screenshot
+        page.screenshot(path="verification/hud_verification.png")
 
-with sync_playwright() as playwright:
-    run(playwright)
+        browser.close()
+
+
+if __name__ == "__main__":
+    run()

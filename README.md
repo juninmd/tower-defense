@@ -18,7 +18,7 @@
 ## ✨ Features
 
 - **Neon Engine**: Custom high-frequency Canvas rendering engine for 60FPS performance with visual feedback like pulsating range rings.
-- **Themed Sectors & Skins**: 7 maps with unique biomes (Grid, Foundry, Cryo, Reactor, Void), animated spawn portal/core, and 4 selectable unit skins.
+- **Themed Sectors & Skins**: 7 maps across 5 biomes (Grid, Foundry, Cryo, Reactor, Void), animated spawn portal/core, and 4 selectable unit skins.
 - **Resonance Grid**: towers of different types placed close together link up (glowing lines) and gain +8% attack speed per link (max 3); placement preview shows the links you'd create.
 - **Characters**: every tower and enemy has a procedural animated sprite, a callsign and role (`Lore.ts`); UI previews reuse the same sprite code.
 - **Roguelite Mods**: Dynamic upgrade system offered every 5 waves for deep strategic variety.
@@ -70,26 +70,26 @@ pnpm run dev
 # Build for production
 pnpm run build
 
-# Lint the source (see Known Limitations)
+# Lint the source
 pnpm run lint
-```
 
-> [!WARNING]
-> `pnpm run lint` still fails at startup: `typescript-eslint` 8.x rejects TypeScript 7 (`typescript-eslint does not support TS 7.0`). `pnpm run build` passes.
+# Smoke/visual checks against the running dev server (Python Playwright)
+python verification/verify.py        # start menu -> wave 1, saves verification/screenshot.png
+python verification/verify_hud.py    # place/select a tower, saves verification/hud_verification.png
+```
 
 ## 🛡️ Antigravity Protocol
 
 This project follows the **Antigravity** code standards:
 - **Object Pooling**: Mandatory for projectiles and particles to ensure performance.
-- **180-Line Target**: Large files should be split into specialized modules (e.g., `StatusEffects.ts`, `Maps.ts`). `GameEngine.ts` (921 lines) is still above this target.
+- **180-Line Target**: Large files should be split into specialized modules (e.g., `StatusEffects.ts`, `Maps.ts`). `GameEngine.ts` (926 lines) is still above this target.
 - **Strict Typing**: Full typing for all game entities and engine states.
 - **Neon Aesthetic**: Maintain flat visuals and vector-based rendering.
 
 ## 🚧 Known Limitations
 
-- The lint script currently fails (see the warning above); build and the Vite dev server run.
-- No automated test suite is wired into `package.json`. `verification/` holds Python and Playwright scripts that are not run by any script.
-- Two lockfiles are committed: `pnpm-lock.yaml` (used by the Dockerfile and `pnpm install --frozen-lockfile`) and `package-lock.json`.
+- `verification/` holds Python Playwright smoke scripts; they need `pnpm dev` running and Python's `playwright` package installed.
+- The React shell and HUD use a mix of Portuguese and English labels (pt-BR UI strings, English identifiers).
 
 ---
 

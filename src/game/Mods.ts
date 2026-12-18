@@ -43,7 +43,7 @@ export const MODS: Mod[] = [
   {
     id: 'BOUNTY_HUNTER',
     name: 'Bounty Hunter',
-    description: '+25% gold per kill',
+    description: '+$5 gold per kill',
     icon: '🪙',
     unique: true,
   },
@@ -57,14 +57,14 @@ export const MODS: Mod[] = [
   {
     id: 'LIFE_REGEN',
     name: 'Life Regen',
-    description: 'Restore 1 life every 10 waves',
+    description: 'Restore 2 lives at the end of each wave',
     icon: '❤️',
     unique: true,
   },
   {
     id: 'INTEREST',
     name: 'Interest',
-    description: 'Gain 5% interest on gold at the end of each wave',
+    description: 'Gain 10% interest on gold at the end of each wave (max $500)',
     icon: '📈',
     unique: true,
   },
@@ -102,4 +102,10 @@ export function drawModOptions(
 
 export function applyStatMods(base: number, count: number): number {
   return Math.ceil(base * Math.pow(1.15, count));
+}
+
+export function applyCooldownMod(cooldown: number, stacks: number): number {
+  let value = cooldown;
+  for (let i = 0; i < stacks; i++) value = Math.max(1, Math.ceil(value / 1.15));
+  return value;
 }

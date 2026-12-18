@@ -68,8 +68,6 @@ export class RenderSystem {
                     ctx.lineWidth = 1;
                     ctx.strokeStyle = '#fff';
                     ctx.stroke();
-
-                    this.engine.createExplosion(target.position, t.color, 1, 0.5);
                 }
             }
         });
